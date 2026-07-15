@@ -264,15 +264,15 @@ potato-causal-ml/
 ├── .gitignore
 │
 ├── scripts/
-│   ├── construct_study_dataset.py
-│   ├── causal_design_adjustment.py
-│   ├── positivity_diagnostics_trimming.py
-│   ├── s_learner_rf_estimation.py
-│   ├── rf_placebo_refutation.py
-│   ├── compare_placebo_curves.py
-│   ├── dose_response_marginal_analysis.py
-│   ├── risk_return_postal_analysis.py
-│   └── soil_heterogeneity_analysis.py
+│   ├── 01_construct_study_dataset.py
+│   ├── 02_causal_design_adjustment.py
+│   ├── 03_positivity_diagnostics_trimming.py
+│   ├── 04_s_learner_rf_estimation.py
+│   ├── 05_rf_placebo_refutation.py
+│   ├── 06_compare_placebo_curves.py
+│   ├── 07_dose_response_marginal_analysis.py
+│   ├── 08_risk_return_postal_analysis.py
+│   └── 09_soil_heterogeneity_analysis.py
 │
 ├── requirements/
 │   ├── requirements_causal_design.txt
