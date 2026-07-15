@@ -284,9 +284,6 @@ potato-causal-ml/
 │   └── requirements_soil_heterogeneity.txt
 │
 ├── data_path/
-│   ├── daily_climate/
-│   ├── potato_yield_agg.csv
-│   ├── all_soil_Area_Weighted.csv
 │   ├── postal_grouped.csv
 │   ├── merged_yield_climate_soil.csv
 │   └── causal_candidates/
