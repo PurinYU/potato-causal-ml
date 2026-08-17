@@ -2,7 +2,7 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Status: Research Code](https://img.shields.io/badge/status-research%20code-orange.svg)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 
 > **A reproducible causal machine-learning pipeline for estimating stage-specific potato-yield responses to water deficit and excess, diagnosing empirical overlap, and translating dose–response estimates into irrigation decision-support indicators.**
 
@@ -260,19 +260,18 @@ outputs/soil_heterogeneity/{STAGE}/{STAGE}_soil_response_association_heatmap.png
 ```text
 potato-causal-ml/
 ├── README.md
-├── LICENSE
 ├── .gitignore
 │
 ├── scripts/
-│   ├── 01_construct_study_dataset.py
-│   ├── 02_causal_design_adjustment.py
-│   ├── 03_positivity_diagnostics_trimming.py
-│   ├── 04_s_learner_rf_estimation.py
-│   ├── 05_rf_placebo_refutation.py
-│   ├── 06_compare_placebo_curves.py
-│   ├── 07_dose_response_marginal_analysis.py
-│   ├── 08_risk_return_postal_analysis.py
-│   └── 09_soil_heterogeneity_analysis.py
+│   ├── construct_study_dataset.py
+│   ├── causal_design_adjustment.py
+│   ├── positivity_diagnostics_trimming.py
+│   ├── s_learner_rf_estimation.py
+│   ├── rf_placebo_refutation.py
+│   ├── compare_placebo_curves.py
+│   ├── dose_response_marginal_analysis.py
+│   ├── risk_return_postal_analysis.py
+│   └── soil_heterogeneity_analysis.py
 │
 ├── requirements/
 │   ├── requirements_causal_design.txt
@@ -284,6 +283,9 @@ potato-causal-ml/
 │   └── requirements_soil_heterogeneity.txt
 │
 ├── data_path/
+│   ├── daily_climate/
+│   ├── potato_yield_agg.csv
+│   ├── all_soil_Area_Weighted.csv
 │   ├── postal_grouped.csv
 │   ├── merged_yield_climate_soil.csv
 │   └── causal_candidates/
@@ -292,17 +294,57 @@ potato-causal-ml/
 │       └── candidate_Z_LS.csv
 │
 └── outputs/
-    ├── causal_design/
-    ├── positivity/
-    ├── s_learner_rf/
-    ├── placebo_refutation/
-    ├── dose_response_analysis/
-    ├── risk_return/
-    └── soil_heterogeneity/
+│    ├── causal_design/
+│    ├── positivity/
+│    ├── s_learner_rf/
+│    ├── placebo_refutation/
+│    ├── dose_response_analysis/
+│    ├── risk_return/
+│    └── soil_heterogeneity/
+│    
+├── supplementary/ 
+│ └── Supplementary_Materials_Complete_Feature_List.pdf 
+│ 
+├── figures/ 
+    ├── exploratory_data_analysis/
+    │ ├── study_area.png 
+    │ ├── stage_water_def_excess_grouped_boxplot_by_region.png 
+    │ └── yield_boxplot_by_region.png 
+    │ 
+    └── results/ 
+       ├── dose_response_marginal/ 
+       │ ├── regional_dose_response_and_marginal_return_heatmap_ES.png 
+       │ ├── regional_dose_response_and_marginal_return_heatmap_MS.png 
+       │ └── regional_dose_response_and_marginal_return_heatmap_LS.png 
+       │ 
+       ├── risk_return/ 
+       │ └── postal_level_risk_return_decision_plot_ms.png 
+       │ 
+       └── soil_heterogeneity/ 
+           └── soil_curve_heterogeneity_spearman_heatmap_MS.png 
+
+    
 ```
-
 Generated outputs should generally be excluded from version control unless they are required to reproduce published tables or figures.
+Supplementary and visual materials
 
+### Supplementary and visual materials
+The curated repository includes:
+
+- Complete feature documentation
+`supplementary/Supplementary_Materials_Complete_Feature_List.pdf`
+- **Exploratory data analysis**
+  - study-area and postal-region map;
+  - stage-specific water deficit/excess distributions by region;
+  - annual potato-yield distributions by region.
+- **Dose–response and marginal-return results**
+  - early-season regional dose–response and marginal-return heatmap;
+  - mid-season regional dose–response and marginal-return heatmap;
+  - late-season regional dose–response and marginal-return heatmap.
+- **Irrigation decision support**
+  - mid-season postal-level risk × return decision plot.
+- **Soil-response heterogeneity**
+  - soil-property versus response-curve indicator Spearman correlation heatmap.
 ---
 
 ## Installation
@@ -550,13 +592,21 @@ Until then, the repository can be cited as research software using the repositor
 
 ## Authors
 
-- **April Peiyu Wu** - York University - aprilwu@yourku.ca
-- **Dania Tamayo-Vera** - University of Prince Edward Island - dtamayovera@upei.ca
-- **Morteza Mesbah** - Agriculture and Agri-Food Canada - morteza.mesbah@AGR.GC.CA
-- **Stephen Chen** - York University - sychen@yorku.ca
+- **April Peiyu Wu** - Initial work - York University - aprilwu@yourku.ca
+- **Dania Tamayo-Vera** - Research Lead - Univ ersity of Prince Edward Island - dtamayovera@upei.ca
+- **Morteza Mesbah** - Research Lead - Agriculture and Agri-Food Canada - morteza.mesbah@AGR.GC.CA
+- Additional contributions by **Stephen Chen** - York University - sychen@yorku.ca
 
 For questions, reproducibility issues, or collaboration enquiries, open a GitLab issue or contact the corresponding author.
 
+---
 
+## Acknowledgments
+This work was supported by Agriculture and Agri-Food Canada, and York University.
 
+## Copyright
+
+© His Majesty the King in Right of Canada, as represented by the Minister of Agriculture and Agri-Food Canada, 2026.
+
+This repository contains research code developed as part of an Agriculture and Agri-Food Canada (AAFC)-funded project.
 
