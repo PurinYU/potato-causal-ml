@@ -1,0 +1,281 @@
+{
+  "config": {
+    "season": "MS",
+    "treatment": "MS Water Def Excess",
+    "outcome": "Yield t/ac",
+    "postal_column": "PostalCode",
+    "year_column": "Year",
+    "z_path": "data_path/causal_candidates/candidate_Z_MS.csv",
+    "train_path": "outputs/positivity/MS/MS_trimmed_slearner_payload.csv",
+    "study_data_path": "data_path/merged_yield_climate_soil.csv",
+    "output_dir": "outputs/s_learner_rf/MS",
+    "train_start_year": 1982,
+    "train_end_year": 2016,
+    "test_start_year": 2017,
+    "test_end_year": 2024,
+    "requested_group_folds": 7,
+    "grid_points": 42,
+    "residual_quantiles": [
+      2.5,
+      97.5
+    ],
+    "support_percentiles": [
+      1.0,
+      99.0
+    ],
+    "representative_method": "postal_mean",
+    "seed": 42
+  },
+  "method": {
+    "estimator": "RandomForestRegressor S-learner",
+    "conditional_mean_target": "E[Y | T, Z]",
+    "feature_order": [
+      "Lag Yield",
+      "Moving Avg",
+      "Acc Rain bf Plant",
+      "SS Mean Min Temp",
+      "SS Mean Max Temp",
+      "SS Mean Temp",
+      "SS Mean Wind Spd",
+      "SS Acc Radiation",
+      "SS Acc Rain",
+      "SS Acc GDD7",
+      "SS Mean VPD",
+      "SS Acc ETc",
+      "SS Water Def Excess",
+      "MS Mean Min Temp",
+      "MS Mean Max Temp",
+      "MS Mean Temp",
+      "MS Mean Wind Spd",
+      "MS Acc Radiation",
+      "MS Acc Rain",
+      "MS Acc GDD7",
+      "MS Mean VPD",
+      "MS Acc ETc",
+      "COFRAG",
+      "VFSAND",
+      "TSAND",
+      "TSILT",
+      "TCLAY",
+      "ORGCARB",
+      "PHCA",
+      "PH2",
+      "BASES",
+      "CEC",
+      "KSAT",
+      "KP0",
+      "KP33",
+      "KP1500",
+      "BD",
+      "AWC",
+      "MS Water Def Excess"
+    ],
+    "group_cross_validation": "GroupKFold by PostalCode",
+    "final_fit": "Refit on all overlap-qualified training observations",
+    "early_stopping": null,
+    "early_stopping_note": "Random Forest does not use iterative early stopping.",
+    "curve_covariate_profile": "postal_mean",
+    "uncertainty_band": "Additive empirical quantiles of postal-group-aware OOF residuals; not a formal causal confidence interval."
+  },
+  "software": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "adjustment_variables": {
+    "controls": [
+      "Lag Yield",
+      "Moving Avg",
+      "Acc Rain bf Plant",
+      "SS Mean Min Temp",
+      "SS Mean Max Temp",
+      "SS Mean Temp",
+      "SS Mean Wind Spd",
+      "SS Acc Radiation",
+      "SS Acc Rain",
+      "SS Acc GDD7",
+      "SS Mean VPD",
+      "SS Acc ETc",
+      "SS Water Def Excess",
+      "MS Mean Min Temp",
+      "MS Mean Max Temp",
+      "MS Mean Temp",
+      "MS Mean Wind Spd",
+      "MS Acc Radiation",
+      "MS Acc Rain",
+      "MS Acc GDD7",
+      "MS Mean VPD",
+      "MS Acc ETc",
+      "COFRAG",
+      "VFSAND",
+      "TSAND",
+      "TSILT",
+      "TCLAY",
+      "ORGCARB",
+      "PHCA",
+      "PH2",
+      "BASES",
+      "CEC",
+      "KSAT",
+      "KP0",
+      "KP33",
+      "KP1500",
+      "BD",
+      "AWC"
+    ],
+    "outcome_causes": [],
+    "z_union": [
+      "Lag Yield",
+      "Moving Avg",
+      "Acc Rain bf Plant",
+      "SS Mean Min Temp",
+      "SS Mean Max Temp",
+      "SS Mean Temp",
+      "SS Mean Wind Spd",
+      "SS Acc Radiation",
+      "SS Acc Rain",
+      "SS Acc GDD7",
+      "SS Mean VPD",
+      "SS Acc ETc",
+      "SS Water Def Excess",
+      "MS Mean Min Temp",
+      "MS Mean Max Temp",
+      "MS Mean Temp",
+      "MS Mean Wind Spd",
+      "MS Acc Radiation",
+      "MS Acc Rain",
+      "MS Acc GDD7",
+      "MS Mean VPD",
+      "MS Acc ETc",
+      "COFRAG",
+      "VFSAND",
+      "TSAND",
+      "TSILT",
+      "TCLAY",
+      "ORGCARB",
+      "PHCA",
+      "PH2",
+      "BASES",
+      "CEC",
+      "KSAT",
+      "KP0",
+      "KP33",
+      "KP1500",
+      "BD",
+      "AWC"
+    ],
+    "n_z_variables": 38
+  },
+  "data": {
+    "training": {
+      "rows_before_year_filter": 499,
+      "year_filter": [
+        1982,
+        2016
+      ],
+      "rows_after_year_filter": 413,
+      "rows_dropped_missing_identifier_treatment_or_outcome": 0,
+      "rows_used": 413,
+      "postal_codes": 30,
+      "year_min": 1982,
+      "year_max": 2016,
+      "treatment_min": -171.4354697,
+      "treatment_max": 77.97820494503299,
+      "outcome_missing": 0
+    },
+    "test": {
+      "rows_before_year_filter": 526,
+      "year_filter": [
+        2017,
+        2024
+      ],
+      "rows_after_year_filter": 91,
+      "rows_dropped_missing_identifier_treatment_or_outcome": 0,
+      "rows_used": 91,
+      "postal_codes": 13,
+      "year_min": 2017,
+      "year_max": 2024,
+      "treatment_min": -171.1031452,
+      "treatment_max": 76.33107005280553,
+      "outcome_missing": 0
+    },
+    "test_sample_is_trimmed": false,
+    "training_treatment_range": [
+      -171.4354697,
+      77.97820494503299
+    ],
+    "test_treatment_range": [
+      -171.1031452,
+      76.33107005280553
+    ],
+    "test_rows_within_training_treatment_range": 91,
+    "test_rows_outside_training_treatment_range": 0,
+    "fraction_test_outside_training_treatment_range": 0.0
+  },
+  "cross_validation": {
+    "requested_folds": 7,
+    "used_folds": 7,
+    "oof_metrics": {
+      "mae": 1.778989311843828,
+      "rmse": 2.3516759373981095,
+      "r2": 0.20311784270306088,
+      "n_rows": 413
+    },
+    "residual_quantiles_percent": [
+      2.5,
+      97.5
+    ],
+    "residual_lower": -5.58694203982266,
+    "residual_upper": 4.160938405511147,
+    "residual_mean": -0.0786413413911853,
+    "residual_standard_deviation": 2.3503606646558466
+  },
+  "held_out_test": {
+    "all_untrimmed_test_observations": {
+      "mae": 1.9726460062217863,
+      "rmse": 2.4083523174141797,
+      "r2": -0.027553355594947426,
+      "n_rows": 91
+    },
+    "within_trimmed_training_treatment_range": {
+      "mae": 1.9726460062217863,
+      "rmse": 2.4083523174141797,
+      "r2": -0.027553355594947426,
+      "n_rows": 91
+    }
+  },
+  "dose_response_curves": {
+    "grid_points": 42,
+    "grid_type": "global equally spaced trimmed-training range",
+    "grid_min": -171.4354697,
+    "grid_max": 77.97820494503299,
+    "grid_step": 6.08326035719594,
+    "n_postal_codes": 30,
+    "n_curve_rows": 1260,
+    "support_percentiles": [
+      1.0,
+      99.0
+    ]
+  },
+  "random_forest_parameters": {
+    "n_estimators": 800,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "min_samples_split": 4,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "n_jobs": 2,
+    "random_state": 42
+  },
+  "outputs": {
+    "postal_dose_response_curves": "outputs/s_learner_rf/MS/MS_rf_postal_dose_response_curves.csv",
+    "training_oof_predictions": "outputs/s_learner_rf/MS/MS_rf_training_oof_predictions.csv",
+    "cv_fold_metrics": "outputs/s_learner_rf/MS/MS_rf_cv_fold_metrics.csv",
+    "test_predictions": "outputs/s_learner_rf/MS/MS_rf_test_predictions.csv",
+    "evaluation_summary": "outputs/s_learner_rf/MS/MS_rf_evaluation_summary.json",
+    "serialized_model": "outputs/s_learner_rf/MS/MS_rf_slearner_model.joblib"
+  },
+  "script_version": "1.0.0"
+}

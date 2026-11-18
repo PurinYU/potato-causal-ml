@@ -1,0 +1,65 @@
+{
+  "analysis": {
+    "stage": "LS",
+    "treatment": "LS Water Def Excess",
+    "decision_start_mm": -50.0,
+    "decision_end_mm": 30.0,
+    "exposure_threshold_mm": 30.0,
+    "risk_reference_pct": 25.0,
+    "return_reference": 0.025,
+    "return_metric": "mean marginal_return across inclusive decision-range grid points"
+  },
+  "inputs": {
+    "observed_dataset": "data_path/merged_yield_climate_soil.csv",
+    "smoothed_marginal_returns": "outputs/dose_response_analysis/LS/LS_postal_smoothed_marginal_returns.csv",
+    "postal_grouping": "data_path/postal_grouped.csv"
+  },
+  "outputs": {
+    "summary_csv": "outputs/risk_return/LS/LS_postal_level_risk_return_summary.csv",
+    "figure_png": "outputs/risk_return/LS/LS_postal_level_risk_return_decision_plot.png"
+  },
+  "sample": {
+    "n_observed_rows_used": 488,
+    "n_curve_rows_used": 756,
+    "n_postal_codes_in_summary": 18,
+    "n_regions_in_summary": 4,
+    "postal_codes": [
+      "C0A1J0",
+      "C0A1P0",
+      "C0A1R0",
+      "C0A1S0",
+      "C0A1T0",
+      "C0A2B0",
+      "C0A2E0",
+      "C0B1A0",
+      "C0B1B0",
+      "C0B1E0",
+      "C0B1K0",
+      "C0B1L0",
+      "C0B1M0",
+      "C0B1N0",
+      "C0B1V0",
+      "C0B1X0",
+      "C0B2B0",
+      "C1N4J9"
+    ],
+    "regions": [
+      "Region A",
+      "Region B",
+      "Region C",
+      "Region D"
+    ]
+  },
+  "summary_statistics": {
+    "exposure_frequency_pct_min": 36.8421052631579,
+    "exposure_frequency_pct_max": 88.88888888888889,
+    "average_marginal_return_min": -0.00016739500798197693,
+    "average_marginal_return_max": 0.0033547499305368253
+  },
+  "software_method": {
+    "exposure_definition": "percentage of observed postal-years with T <= threshold",
+    "return_definition": "arithmetic mean of exported marginal_return values at treatment-grid points within the inclusive decision range",
+    "curve_source": "Savitzky-Golay-smoothed postal dose-response curves",
+    "reference_lines": "user-configurable decision aids"
+  }
+}

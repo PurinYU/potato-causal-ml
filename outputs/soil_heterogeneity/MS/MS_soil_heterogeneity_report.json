@@ -1,0 +1,439 @@
+{
+  "script": "soil_heterogeneity_analysis.py",
+  "script_version": "1.0.0",
+  "stage": "MS",
+  "stage_display": "MS",
+  "stage_long_display": "Mid-season",
+  "inputs": {
+    "merged_dataset": "data_path/merged_yield_climate_soil.csv",
+    "smoothed_curve_file": "outputs/dose_response_analysis/MS/MS_postal_smoothed_marginal_returns.csv"
+  },
+  "columns": {
+    "postal": "PostalCode",
+    "curve_postal": "PostalCode",
+    "treatment_grid": "t",
+    "smoothed_yield": "yhat_sg",
+    "marginal_return": "marginal_return",
+    "soil_properties": [
+      "COFRAG",
+      "VFSAND",
+      "TSAND",
+      "TSILT",
+      "TCLAY",
+      "CEC",
+      "KP0",
+      "KP1500",
+      "BD"
+    ],
+    "curve_indicators": [
+      "effective_range_width_mm",
+      "average_marginal_return_effective",
+      "maximum_predicted_yield_t_ac",
+      "yield_gain_severe_to_moderate_t_ac"
+    ]
+  },
+  "indicator_settings": {
+    "focus_low_mm": -150.0,
+    "focus_high_mm": -100.0,
+    "marginal_return_threshold_t_ac_per_mm": 0.01,
+    "severe_treatment_mm": -150.0,
+    "moderate_treatment_mm": -100.0,
+    "include_yield_gain": true,
+    "supported_only": false,
+    "effective_range_definition": "max(t) - min(t) among grid points inside the focus interval where marginal return exceeds the threshold",
+    "yield_at_target_method": "linear interpolation on smoothed postal curve"
+  },
+  "association_settings": {
+    "method": "Spearman rank correlation",
+    "minimum_complete_pairs": 3,
+    "p_value_sidedness": "two-sided",
+    "fdr_method": "Benjamini-Hochberg across all plotted associations",
+    "heatmap_significance_source": "raw"
+  },
+  "sample_counts": {
+    "merged_dataset_rows": 526,
+    "curve_rows": 1260,
+    "soil_postal_codes": 30,
+    "curve_postal_codes": 30,
+    "matched_postal_codes": 30
+  },
+  "schema_diagnostics": {
+    "soil_columns_varying_within_postal_code": [],
+    "postal_codes_only_in_soil_data": [],
+    "postal_codes_only_in_curve_data": []
+  },
+  "outputs": {
+    "output_dir": "outputs/soil_heterogeneity/MS",
+    "indicator_csv": "outputs/soil_heterogeneity/MS/MS_postal_curve_response_indicators.csv",
+    "merged_csv": "outputs/soil_heterogeneity/MS/MS_postal_soil_response_indicators.csv",
+    "rho_csv": "outputs/soil_heterogeneity/MS/MS_soil_response_spearman_rho.csv",
+    "p_csv": "outputs/soil_heterogeneity/MS/MS_soil_response_spearman_p_values.csv",
+    "fdr_csv": "outputs/soil_heterogeneity/MS/MS_soil_response_spearman_fdr_p_values.csv",
+    "pair_count_csv": "outputs/soil_heterogeneity/MS/MS_soil_response_pair_counts.csv",
+    "long_csv": "outputs/soil_heterogeneity/MS/MS_soil_response_associations_long.csv",
+    "heatmap_png": "outputs/soil_heterogeneity/MS/MS_soil_response_association_heatmap.png",
+    "report_json": "outputs/soil_heterogeneity/MS/MS_soil_heterogeneity_report.json"
+  },
+  "associations": [
+    {
+      "soil_property_code": "COFRAG",
+      "soil_property": "Coarse fragments",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.428161265,
+      "p_value": 0.0182534037,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "COFRAG",
+      "soil_property": "Coarse fragments",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": 0.0762393162,
+      "p_value": 0.7112585887,
+      "p_value_fdr_bh": 0.8259777159
+    },
+    {
+      "soil_property_code": "COFRAG",
+      "soil_property": "Coarse fragments",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.39621802,
+      "p_value": 0.0301924629,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "COFRAG",
+      "soil_property": "Coarse fragments",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.2502780868,
+      "p_value": 0.1822281136,
+      "p_value_fdr_bh": 0.3341672385
+    },
+    {
+      "soil_property_code": "VFSAND",
+      "soil_property": "Very fine sand",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.0888143722,
+      "p_value": 0.6407072104,
+      "p_value_fdr_bh": 0.8237664134
+    },
+    {
+      "soil_property_code": "VFSAND",
+      "soil_property": "Very fine sand",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": -0.0454700855,
+      "p_value": 0.8254320784,
+      "p_value_fdr_bh": 0.9004713582
+    },
+    {
+      "soil_property_code": "VFSAND",
+      "soil_property": "Very fine sand",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.2840934372,
+      "p_value": 0.1281416151,
+      "p_value_fdr_bh": 0.2957328041
+    },
+    {
+      "soil_property_code": "VFSAND",
+      "soil_property": "Very fine sand",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.0073414905,
+      "p_value": 0.9692867984,
+      "p_value_fdr_bh": 0.9692867984
+    },
+    {
+      "soil_property_code": "TSAND",
+      "soil_property": "Total sand",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.1154111896,
+      "p_value": 0.5436467188,
+      "p_value_fdr_bh": 0.7416467444
+    },
+    {
+      "soil_property_code": "TSAND",
+      "soil_property": "Total sand",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": 0.3702564103,
+      "p_value": 0.0626184743,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "TSAND",
+      "soil_property": "Total sand",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.2707452725,
+      "p_value": 0.1478664021,
+      "p_value_fdr_bh": 0.2957328041
+    },
+    {
+      "soil_property_code": "TSAND",
+      "soil_property": "Total sand",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.3397107898,
+      "p_value": 0.0662596455,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "TSILT",
+      "soil_property": "Total silt",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.1626680347,
+      "p_value": 0.3904221132,
+      "p_value_fdr_bh": 0.6101107704
+    },
+    {
+      "soil_property_code": "TSILT",
+      "soil_property": "Total silt",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": -0.3907692308,
+      "p_value": 0.048401216,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "TSILT",
+      "soil_property": "Total silt",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.2965517241,
+      "p_value": 0.1115431593,
+      "p_value_fdr_bh": 0.2957328041
+    },
+    {
+      "soil_property_code": "TSILT",
+      "soil_property": "Total silt",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.3797552836,
+      "p_value": 0.0384629792,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "TCLAY",
+      "soil_property": "Total clay",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.1118491158,
+      "p_value": 0.5562350583,
+      "p_value_fdr_bh": 0.7416467444
+    },
+    {
+      "soil_property_code": "TCLAY",
+      "soil_property": "Total clay",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": -0.3511111111,
+      "p_value": 0.0786185222,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "TCLAY",
+      "soil_property": "Total clay",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.2885428254,
+      "p_value": 0.1220174924,
+      "p_value_fdr_bh": 0.2957328041
+    },
+    {
+      "soil_property_code": "TCLAY",
+      "soil_property": "Total clay",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.3414905451,
+      "p_value": 0.0647605499,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "CEC",
+      "soil_property": "Cation exchange capacity",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.2483952763,
+      "p_value": 0.1856484658,
+      "p_value_fdr_bh": 0.3341672385
+    },
+    {
+      "soil_property_code": "CEC",
+      "soil_property": "Cation exchange capacity",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": -0.0776068376,
+      "p_value": 0.7063028899,
+      "p_value_fdr_bh": 0.8259777159
+    },
+    {
+      "soil_property_code": "CEC",
+      "soil_property": "Cation exchange capacity",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.2177975528,
+      "p_value": 0.247606676,
+      "p_value_fdr_bh": 0.4244685873
+    },
+    {
+      "soil_property_code": "CEC",
+      "soil_property": "Cation exchange capacity",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.0496106785,
+      "p_value": 0.7945993086,
+      "p_value_fdr_bh": 0.8939242221
+    },
+    {
+      "soil_property_code": "KP0",
+      "soil_property": "Water retention at 0 kPa",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.186415193,
+      "p_value": 0.3239693113,
+      "p_value_fdr_bh": 0.5301316003
+    },
+    {
+      "soil_property_code": "KP0",
+      "soil_property": "Water retention at 0 kPa",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": -0.0796581197,
+      "p_value": 0.6988911989,
+      "p_value_fdr_bh": 0.8259777159
+    },
+    {
+      "soil_property_code": "KP0",
+      "soil_property": "Water retention at 0 kPa",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.2738598443,
+      "p_value": 0.1430792041,
+      "p_value_fdr_bh": 0.2957328041
+    },
+    {
+      "soil_property_code": "KP0",
+      "soil_property": "Water retention at 0 kPa",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": 0.0220244716,
+      "p_value": 0.9080322596,
+      "p_value_fdr_bh": 0.9614459219
+    },
+    {
+      "soil_property_code": "KP1500",
+      "soil_property": "Water retention at 1500 kPa",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.1572061883,
+      "p_value": 0.4067405136,
+      "p_value_fdr_bh": 0.6101107704
+    },
+    {
+      "soil_property_code": "KP1500",
+      "soil_property": "Water retention at 1500 kPa",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": -0.3962393162,
+      "p_value": 0.0450757593,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "KP1500",
+      "soil_property": "Water retention at 1500 kPa",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.331701891,
+      "p_value": 0.0733425105,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "KP1500",
+      "soil_property": "Water retention at 1500 kPa",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.3957730812,
+      "p_value": 0.0303952111,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "BD",
+      "soil_property": "Bulk density",
+      "curve_indicator_code": "effective_range_width_mm",
+      "curve_indicator": "Effective range width",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.2714300199,
+      "p_value": 0.1468041358,
+      "p_value_fdr_bh": 0.2957328041
+    },
+    {
+      "soil_property_code": "BD",
+      "soil_property": "Bulk density",
+      "curve_indicator_code": "average_marginal_return_effective",
+      "curve_indicator": "Average MR in effective range",
+      "n_postal_codes": 26,
+      "spearman_rho": -0.0092307692,
+      "p_value": 0.9643035268,
+      "p_value_fdr_bh": 0.9692867984
+    },
+    {
+      "soil_property_code": "BD",
+      "soil_property": "Bulk density",
+      "curve_indicator_code": "maximum_predicted_yield_t_ac",
+      "curve_indicator": "Maximum predicted yield",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.3819799778,
+      "p_value": 0.0372493578,
+      "p_value_fdr_bh": 0.2358555666
+    },
+    {
+      "soil_property_code": "BD",
+      "soil_property": "Bulk density",
+      "curve_indicator_code": "yield_gain_severe_to_moderate_t_ac",
+      "curve_indicator": "Yield gain: severe to moderate",
+      "n_postal_codes": 30,
+      "spearman_rho": -0.1345939933,
+      "p_value": 0.4782540214,
+      "p_value_fdr_bh": 0.6886857908
+    }
+  ]
+}

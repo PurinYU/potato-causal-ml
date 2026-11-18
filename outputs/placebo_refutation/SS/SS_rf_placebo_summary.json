@@ -1,0 +1,254 @@
+{
+  "season": "SS",
+  "treatment": "SS Water Def Excess",
+  "outcome": "Yield t/ac",
+  "shuffle_mode": "within_postal",
+  "seed": 42,
+  "inputs": {
+    "z_path": "data_path/causal_candidates/candidate_Z_SS.csv",
+    "training_payload_path": "outputs/positivity/SS/SS_trimmed_slearner_payload.csv",
+    "observed_curves_path": "outputs/s_learner_rf/SS/SS_rf_postal_dose_response_curves.csv"
+  },
+  "outputs": {
+    "placebo_curves_path": "outputs/placebo_refutation/SS/SS_rf_placebo_postal_dose_response_curves.csv"
+  },
+  "training_diagnostics": {
+    "rows_before_year_filter": 498,
+    "training_years": [
+      1982,
+      2016
+    ],
+    "rows_after_year_filter": 411,
+    "rows_dropped_missing_identifier_treatment_or_outcome": 0,
+    "rows_used": 411,
+    "postal_codes": 29,
+    "year_min": 1982,
+    "year_max": 2016,
+    "treatment_min": -105.5283303,
+    "treatment_max": 129.0333051123818
+  },
+  "shuffle_diagnostics": {
+    "shuffle_mode": "within_postal",
+    "postal_groups": 29,
+    "groups_with_one_row": 4,
+    "groups_with_constant_treatment": 4,
+    "groups_with_identical_order_after_shuffle": 5,
+    "rows_with_same_treatment_after_shuffle": 35,
+    "treatment_distribution_preserved_globally": true
+  },
+  "adjustment_variables": [
+    "Lag Yield",
+    "Moving Avg",
+    "Acc Rain bf Plant",
+    "SS Mean Min Temp",
+    "SS Mean Max Temp",
+    "SS Mean Temp",
+    "SS Mean Wind Spd",
+    "SS Acc Radiation",
+    "SS Acc Rain",
+    "SS Acc GDD7",
+    "SS Mean VPD",
+    "SS Acc ETc",
+    "COFRAG",
+    "VFSAND",
+    "TSAND",
+    "TSILT",
+    "TCLAY",
+    "ORGCARB",
+    "PHCA",
+    "PH2",
+    "BASES",
+    "CEC",
+    "KSAT",
+    "KP0",
+    "KP33",
+    "KP1500",
+    "BD",
+    "AWC"
+  ],
+  "adjustment_sources": {
+    "controls": [
+      "Lag Yield",
+      "Moving Avg",
+      "Acc Rain bf Plant",
+      "SS Mean Min Temp",
+      "SS Mean Max Temp",
+      "SS Mean Temp",
+      "SS Mean Wind Spd",
+      "SS Acc Radiation",
+      "SS Acc Rain",
+      "SS Acc GDD7",
+      "SS Mean VPD",
+      "SS Acc ETc",
+      "COFRAG",
+      "VFSAND",
+      "TSAND",
+      "TSILT",
+      "TCLAY",
+      "ORGCARB",
+      "PHCA",
+      "PH2",
+      "BASES",
+      "CEC",
+      "KSAT",
+      "KP0",
+      "KP33",
+      "KP1500",
+      "BD",
+      "AWC"
+    ],
+    "outcome_causes": []
+  },
+  "features": [
+    "Lag Yield",
+    "Moving Avg",
+    "Acc Rain bf Plant",
+    "SS Mean Min Temp",
+    "SS Mean Max Temp",
+    "SS Mean Temp",
+    "SS Mean Wind Spd",
+    "SS Acc Radiation",
+    "SS Acc Rain",
+    "SS Acc GDD7",
+    "SS Mean VPD",
+    "SS Acc ETc",
+    "COFRAG",
+    "VFSAND",
+    "TSAND",
+    "TSILT",
+    "TCLAY",
+    "ORGCARB",
+    "PHCA",
+    "PH2",
+    "BASES",
+    "CEC",
+    "KSAT",
+    "KP0",
+    "KP33",
+    "KP1500",
+    "BD",
+    "AWC",
+    "SS Water Def Excess"
+  ],
+  "groupkfold": {
+    "requested_folds": 7,
+    "used_folds": 7,
+    "fold_metrics": [
+      {
+        "fold": 1,
+        "n_train_rows": 352,
+        "n_validation_rows": 59,
+        "n_train_postal_codes": 25,
+        "n_validation_postal_codes": 4,
+        "mae": 2.0072679425561892,
+        "rmse": 2.562084156388742,
+        "r2": 0.09038732744707834,
+        "n_rows": 59
+      },
+      {
+        "fold": 2,
+        "n_train_rows": 352,
+        "n_validation_rows": 59,
+        "n_train_postal_codes": 24,
+        "n_validation_postal_codes": 5,
+        "mae": 2.119560414814229,
+        "rmse": 2.777548938593382,
+        "r2": 0.10266544492355845,
+        "n_rows": 59
+      },
+      {
+        "fold": 3,
+        "n_train_rows": 352,
+        "n_validation_rows": 59,
+        "n_train_postal_codes": 26,
+        "n_validation_postal_codes": 3,
+        "mae": 1.7883970033802892,
+        "rmse": 2.3821568107437163,
+        "r2": -0.03567291070822387,
+        "n_rows": 59
+      },
+      {
+        "fold": 4,
+        "n_train_rows": 352,
+        "n_validation_rows": 59,
+        "n_train_postal_codes": 25,
+        "n_validation_postal_codes": 4,
+        "mae": 1.9557806162388147,
+        "rmse": 2.4199806779326707,
+        "r2": -0.02920543272581444,
+        "n_rows": 59
+      },
+      {
+        "fold": 5,
+        "n_train_rows": 352,
+        "n_validation_rows": 59,
+        "n_train_postal_codes": 25,
+        "n_validation_postal_codes": 4,
+        "mae": 2.1402422378967505,
+        "rmse": 2.876775384381587,
+        "r2": 0.11890396143550708,
+        "n_rows": 59
+      },
+      {
+        "fold": 6,
+        "n_train_rows": 353,
+        "n_validation_rows": 58,
+        "n_train_postal_codes": 25,
+        "n_validation_postal_codes": 4,
+        "mae": 2.0068757768753915,
+        "rmse": 2.4274414247102487,
+        "r2": 0.21733015489631347,
+        "n_rows": 58
+      },
+      {
+        "fold": 7,
+        "n_train_rows": 353,
+        "n_validation_rows": 58,
+        "n_train_postal_codes": 24,
+        "n_validation_postal_codes": 5,
+        "mae": 1.4595461239355807,
+        "rmse": 2.0353856718127568,
+        "r2": 0.20590101635051594,
+        "n_rows": 58
+      }
+    ],
+    "oof_metrics": {
+      "mae": 1.9263165813268286,
+      "rmse": 2.511826843174761,
+      "r2": 0.1289012849077409,
+      "n_rows": 411
+    }
+  },
+  "residual_bands": {
+    "quantiles": [
+      2.5,
+      97.5
+    ],
+    "lower_residual": -5.75728645790508,
+    "upper_residual": 4.180827242706576
+  },
+  "reference_curves": {
+    "reference_curve_path": "outputs/s_learner_rf/SS/SS_rf_postal_dose_response_curves.csv",
+    "grid_points": 42,
+    "grid_min": -105.5283303,
+    "grid_max": 129.0333051123818,
+    "postal_codes": 29
+  },
+  "support_percentiles": [
+    1.0,
+    99.0
+  ],
+  "random_forest_parameters": {
+    "n_estimators": 800,
+    "max_depth": null,
+    "min_samples_leaf": 2,
+    "min_samples_split": 4,
+    "max_features": "sqrt",
+    "bootstrap": true,
+    "n_jobs": 2,
+    "random_state": 42
+  },
+  "n_curve_rows": 1218,
+  "n_curve_postal_codes": 29,
+  "script_version": "1.0"
+}

@@ -1,0 +1,37 @@
+soil_property_code,soil_property,curve_indicator_code,curve_indicator,n_postal_codes,spearman_rho,p_value,p_value_fdr_bh
+COFRAG,Coarse fragments,effective_range_width_mm,Effective range width,30,0.42816126504032104,0.01825340369429985,0.2358555666245757
+COFRAG,Coarse fragments,average_marginal_return_effective,Average MR in effective range,26,0.07623931623931623,0.7112585886626264,0.8259777158662758
+COFRAG,Coarse fragments,maximum_predicted_yield_t_ac,Maximum predicted yield,30,0.39621802002224693,0.030192462862189132,0.2358555666245757
+COFRAG,Coarse fragments,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,0.2502780867630701,0.1822281136018387,0.3341672384911015
+VFSAND,Very fine sand,effective_range_width_mm,Effective range width,30,0.08881437222688857,0.6407072103951327,0.8237664133651705
+VFSAND,Very fine sand,average_marginal_return_effective,Average MR in effective range,26,-0.045470085470085464,0.8254320783624893,0.9004713582136247
+VFSAND,Very fine sand,maximum_predicted_yield_t_ac,Maximum predicted yield,30,0.28409343715239155,0.12814161509737093,0.2957328041115464
+VFSAND,Very fine sand,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,0.007341490545050056,0.9692867983901741,0.9692867983901741
+TSAND,Total sand,effective_range_width_mm,Effective range width,30,0.11541118957825625,0.5436467188481665,0.7416467444093904
+TSAND,Total sand,average_marginal_return_effective,Average MR in effective range,26,0.37025641025641026,0.06261847425231815,0.2358555666245757
+TSAND,Total sand,maximum_predicted_yield_t_ac,Maximum predicted yield,30,0.2707452725250278,0.1478664020557732,0.2957328041115464
+TSAND,Total sand,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,0.3397107897664071,0.06625964554207112,0.2358555666245757
+TSILT,Total silt,effective_range_width_mm,Effective range width,30,-0.16266803469363278,0.39042211321247844,0.6101107703742584
+TSILT,Total silt,average_marginal_return_effective,Average MR in effective range,26,-0.3907692307692307,0.048401216038767715,0.2358555666245757
+TSILT,Total silt,maximum_predicted_yield_t_ac,Maximum predicted yield,30,-0.296551724137931,0.11154315929129333,0.2957328041115464
+TSILT,Total silt,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,-0.3797552836484983,0.03846297918239652,0.2358555666245757
+TCLAY,Total clay,effective_range_width_mm,Effective range width,30,-0.11184911582584092,0.5562350583070428,0.7416467444093904
+TCLAY,Total clay,average_marginal_return_effective,Average MR in effective range,26,-0.3511111111111111,0.0786185222081919,0.2358555666245757
+TCLAY,Total clay,maximum_predicted_yield_t_ac,Maximum predicted yield,30,-0.28854282536151277,0.12201749243071904,0.2957328041115464
+TCLAY,Total clay,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,-0.3414905450500556,0.06476054992542242,0.2358555666245757
+CEC,Cation exchange capacity,effective_range_width_mm,Effective range width,30,0.24839527633509478,0.18564846582838976,0.3341672384911015
+CEC,Cation exchange capacity,average_marginal_return_effective,Average MR in effective range,26,-0.0776068376068376,0.7063028899263865,0.8259777158662758
+CEC,Cation exchange capacity,maximum_predicted_yield_t_ac,Maximum predicted yield,30,0.217797552836485,0.24760667595245628,0.42446858734706794
+CEC,Cation exchange capacity,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,0.04961067853170189,0.7945993085612236,0.8939242221313766
+KP0,Water retention at 0 kPa,effective_range_width_mm,Effective range width,30,0.18641519304306825,0.32396931130147616,0.5301316003115064
+KP0,Water retention at 0 kPa,average_marginal_return_effective,Average MR in effective range,26,-0.07965811965811966,0.6988911988929128,0.8259777158662758
+KP0,Water retention at 0 kPa,maximum_predicted_yield_t_ac,Maximum predicted yield,30,0.2738598442714127,0.1430792040956494,0.2957328041115464
+KP0,Water retention at 0 kPa,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,0.02202447163515017,0.908032259576345,0.9614459219043653
+KP1500,Water retention at 1500 kPa,effective_range_width_mm,Effective range width,30,-0.15720618827326263,0.4067405135828389,0.6101107703742584
+KP1500,Water retention at 1500 kPa,average_marginal_return_effective,Average MR in effective range,26,-0.3962393162393162,0.045075759322580004,0.2358555666245757
+KP1500,Water retention at 1500 kPa,maximum_predicted_yield_t_ac,Maximum predicted yield,30,-0.33170189098998887,0.07334251052499315,0.2358555666245757
+KP1500,Water retention at 1500 kPa,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,-0.3957730812013348,0.030395211146727316,0.2358555666245757
+BD,Bulk density,effective_range_width_mm,Effective range width,30,-0.27143001993404714,0.14680413577558496,0.2957328041115464
+BD,Bulk density,average_marginal_return_effective,Average MR in effective range,26,-0.009230769230769232,0.9643035267981734,0.9692867983901741
+BD,Bulk density,maximum_predicted_yield_t_ac,Maximum predicted yield,30,-0.3819799777530589,0.03724935780776643,0.2358555666245757
+BD,Bulk density,yield_gain_severe_to_moderate_t_ac,Yield gain: severe to moderate,30,-0.1345939933259177,0.47825402137069456,0.6886857907738002

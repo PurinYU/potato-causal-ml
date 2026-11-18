@@ -1,0 +1,10 @@
+soil_property_code,effective_range_width_mm,average_marginal_return_effective,maximum_predicted_yield_t_ac,yield_gain_severe_to_moderate_t_ac
+COFRAG,30,26,30,30
+VFSAND,30,26,30,30
+TSAND,30,26,30,30
+TSILT,30,26,30,30
+TCLAY,30,26,30,30
+CEC,30,26,30,30
+KP0,30,26,30,30
+KP1500,30,26,30,30
+BD,30,26,30,30

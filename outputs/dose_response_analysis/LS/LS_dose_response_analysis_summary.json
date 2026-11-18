@@ -1,0 +1,71 @@
+{
+  "script": "dose_response_marginal_analysis.py",
+  "script_version": "1.0.0",
+  "stage": "LS",
+  "stage_display": "LS",
+  "stage_long_display": "Late-season",
+  "treatment": "LS Water Def Excess",
+  "input_curves": "outputs/s_learner_rf/LS/LS_rf_postal_dose_response_curves.csv",
+  "input_grouping": "data_path/postal_grouped.csv",
+  "postal_column": "PostalCode",
+  "group_column": "Group",
+  "group_postal_column": "Postal Code",
+  "n_curve_rows": 1260,
+  "n_postal_codes": 30,
+  "n_individual_figures": 30,
+  "n_regions": 4,
+  "regions": [
+    "Region A",
+    "Region B",
+    "Region C",
+    "Region D"
+  ],
+  "region_display_names": {
+    "Region A": "NW",
+    "Region B": "CW",
+    "Region C": "CE",
+    "Region D": "Region East"
+  },
+  "savgol": {
+    "preferred_window_length": 9,
+    "polyorder": 3,
+    "actual_window_lengths": [
+      9
+    ]
+  },
+  "marginal_return_method": "numpy.gradient of Savitzky-Golay-smoothed curve",
+  "regional_curve_method": "mean of postal yhat_sg at each treatment-grid value",
+  "regional_marginal_return_method": "numpy.gradient of the aggregated regional smoothed curve",
+  "display_range": [
+    -60.0,
+    140.0
+  ],
+  "x_ticks": [
+    -60,
+    -35,
+    -10,
+    15,
+    40,
+    65,
+    90,
+    115,
+    140
+  ],
+  "heatmap_color_limit": 0.04,
+  "interpretation_domain": "supported_points_when_available",
+  "outputs": {
+    "postal_detail": "outputs/dose_response_analysis/LS/LS_postal_smoothed_marginal_returns.csv",
+    "postal_summary": "outputs/dose_response_analysis/LS/LS_postal_marginal_return_summary.csv",
+    "combined_postal_figure": "outputs/dose_response_analysis/LS/LS_smoothed_postal_curves.png",
+    "individual_postal_figure_directory": "outputs/dose_response_analysis/LS/individual_postal_curves",
+    "regional_results": "outputs/dose_response_analysis/LS/LS_regional_smoothed_curves_marginal_returns.csv",
+    "regional_figure": "outputs/dose_response_analysis/LS/LS_regional_dose_response_and_marginal_return_heatmap.png"
+  },
+  "package_versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "scipy": "1.17.0"
+  }
+}
