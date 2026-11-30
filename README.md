@@ -217,7 +217,7 @@ The seasonal windows documented by the repository are:
 
 Development-period model selection uses 1982–2016 observations; 2017–2024 is reserved for sequential temporal evaluation. The revised manuscript reports refitting the selected specification to the full eligible dataset for final response estimation; the repository workflow below documents the original code interfaces.
 
-[Complete feature definitions and units (PDF)](supplementary/Supplementary_Materials_Complete_Feature_List.pdf) · [Water-balance distributions by region](figures/exploratory_data_analysis/stage_water_def_excess_grouped_boxplot_by_region.png) · [Yield distributions by region](figures/exploratory_data_analysis/yield_boxplot_by_region.png)
+[Complete feature definitions and units (PDF)](supplementary/supplementary_material.pdf) · [Water-balance distributions by region](figures/exploratory_data_analysis/stage_water_def_excess_grouped_boxplot_by_region.png) · [Yield distributions by region](figures/exploratory_data_analysis/yield_boxplot_by_region.png)
 
 ### Analytical workflow
 
@@ -470,8 +470,8 @@ The commands below reproduce the documented repository pipeline when the require
 ### Clone the repository
 
 ```bash
-git clone https://gitlab.com/April.Wu/stage-specific-causal-machine-learning-for-potato-yield-response-to-water-deficit-and-excess.git
-cd stage-specific-causal-machine-learning-for-potato-yield-response-to-water-deficit-and-excess
+git clone https://github.com/PurinYU/potato-causal-ml.git
+cd potato-causal-ml
 ```
 
 ### Create a virtual environment
