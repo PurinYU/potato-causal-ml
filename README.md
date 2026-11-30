@@ -66,9 +66,8 @@ The central takeaway is:
 
 A model can predict yield accurately without identifying the response to a change in water balance. To address this distinction, the study starts with an explicit causal framework informed by agronomic knowledge, temporal ordering and data-informed causal discovery.
 
-<!-- Before publishing: export Figure 3 from the revised manuscript to the path below. This is a proposed curated figure path, not a verified existing repository file. -->
-![Conceptual causal framework linking stage-specific climatic crop water balance to potato yield](figures/exploratory_data_analysis
-/causal_DAG.png)
+
+![Conceptual causal framework linking stage-specific climatic crop water balance to potato yield](figures/exploratory_data_analysis/causal_DAG.png)
 
 *Conceptual framework linking stage-specific climatic crop water balance to potato yield. The diagram distinguishes the target relationship, antecedent water conditions, prognostic information, and additional pathways including unobserved management processes.*
 
