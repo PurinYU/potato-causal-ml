@@ -740,7 +740,7 @@ Publication and DOI details will be added when available. Until then, cite this 
 - **Morteza Mesbah** - Research Lead - Agriculture and Agri-Food Canada - morteza.mesbah@AGR.GC.CA
 - Additional contributions by **Stephen Chen** - York University - sychen@yorku.ca
 
-For questions, reproducibility issues, or collaboration enquiries, open a GitLab issue or contact the corresponding author.
+For questions, reproducibility issues, or collaboration enquiries, contact the corresponding author.
 
 ---
 
